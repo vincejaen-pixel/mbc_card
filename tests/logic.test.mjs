@@ -10,6 +10,7 @@ import {
 } from "../js/vcard.js";
 import { parseCardText } from "../js/parse.js";
 import { endorsementHtml, logoRowHtml, svgWithClass } from "../js/logo.js";
+import { classifyQr } from "../js/qrtext.js";
 
 const SVG = `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MBC Media Group"></svg>`;
 
@@ -112,6 +113,48 @@ test("scanner ignores radio frequencies and keeps a title with an en dash", () =
   assert.equal(parsed.company, "MBC Media Group");
   assert.deepEqual(parsed.phones, ["0917 123 4567"]);
   assert.equal(parsed.website, "");
+});
+
+test("a where-you-met note is the vCard NOTE", () => {
+  const vcard = buildVCard({
+    fullName: "Liza Ramos",
+    title: "Broadcast Manager",
+    org: "MBC Media Group",
+    phones: [{ tel: "+639182204471" }],
+    emails: ["liza.ramos@mbcmediagroup.com"],
+    url: "https://www.mbcmediagroup.com",
+    note: "Met at KOLAB Cebu",
+  });
+  assert.match(vcard, /NOTE:Met at KOLAB Cebu/);
+});
+
+test("contact QR payloads skip straight to fields and links stay links", () => {
+  const vcard = classifyQr([
+    "BEGIN:VCARD",
+    "VERSION:3.0",
+    "N:Ramos;Liza;;;",
+    "FN:Liza Ramos",
+    "ORG:MBC Media Group",
+    "TITLE:Broadcast Manager",
+    "TEL;TYPE=CELL:+639182204471",
+    "EMAIL:liza.ramos@mbcmediagroup.com",
+    "URL:https://www.mbcmediagroup.com",
+    "END:VCARD",
+  ].join("\r\n"));
+  assert.equal(vcard.kind, "contact");
+  assert.equal(vcard.contact.fullName, "Liza Ramos");
+  assert.equal(vcard.contact.title, "Broadcast Manager");
+  assert.equal(vcard.contact.company, "MBC Media Group");
+  assert.deepEqual(vcard.contact.phones, ["+639182204471"]);
+
+  const mecard = classifyQr("MECARD:N:Liza Ramos;TEL:09182204471;EMAIL:liza.ramos@mbcmediagroup.com;ORG:MBC Media Group;TITLE:Broadcast Manager;URL:www.mbcmediagroup.com;;");
+  assert.equal(mecard.kind, "contact");
+  assert.equal(mecard.contact.fullName, "Liza Ramos");
+  assert.equal(mecard.contact.website, "www.mbcmediagroup.com");
+
+  const link = classifyQr("www.mbcmediagroup.com");
+  assert.equal(link.kind, "url");
+  assert.equal(link.url, "https://www.mbcmediagroup.com");
 });
 
 test("logo row is a single mark and endorsement is station-only", () => {

@@ -16,7 +16,9 @@ Your name, number, and email stay in this browser (`localStorage`). There is no 
 
 **Android (Chrome)** — use the Install button if it appears, or open the browser menu (⋮) and tap **Add to Home screen** or **Install app**.
 
-After that, MBC Card sits with your other apps. Open it when you want someone to scan your card. Use **Scan a card** when you are handed a paper card: take a photo, check the fields, then **Save to Contacts**. The photo is read on your phone. The first scan downloads the text reader; the picture is not uploaded.
+After that, MBC Card sits with your other apps. The bottom pill switches between **My Card** and **Scan**. The pencil at the top right edits your card.
+
+**Scan** opens the camera. A contact QR fills the review immediately. A link QR asks before it opens. A paper card is read on the phone. **Save to Contacts** downloads a `.vcf`. The picture is not uploaded. The text reader is saved with the app, so a scan still works offline after install.
 
 ## Brands
 

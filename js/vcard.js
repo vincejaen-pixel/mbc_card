@@ -122,7 +122,7 @@ export function vcardFilename(fullName) {
  * vCard 3.0, CRLF, same shape as the approved card.vcf.
  * phones: [{ tel }] already normalized. emails: strings. url optional.
  */
-export function buildVCard({ fullName, title, org, phones, emails, url }) {
+export function buildVCard({ fullName, title, org, phones, emails, url, note }) {
   const name = String(fullName ?? "").trim();
   const { first, last } = splitName(name);
   const lines = [
@@ -145,6 +145,8 @@ export function buildVCard({ fullName, title, org, phones, emails, url }) {
   }
   const site = String(url ?? "").trim();
   if (site) lines.push(`URL:${site}`);
+  const noteText = String(note ?? "").trim();
+  if (noteText) lines.push(`NOTE:${escapeVCard(noteText)}`);
   lines.push("END:VCARD");
   return lines.join("\r\n") + "\r\n";
 }
