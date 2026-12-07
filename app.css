@@ -151,8 +151,8 @@ button {
   display: block;
   height: auto;
   width: auto;
-  max-height: 48px;
-  max-width: 200px;
+  max-height: 28px;
+  max-width: 120px;
   object-fit: contain;
   object-position: center;
 }
@@ -253,7 +253,7 @@ button {
   display: flex;
   justify-content: center;
   align-items: center;
-  opacity: 0.75;
+  opacity: 0.9;
   pointer-events: none;
   line-height: 0;
 }
@@ -262,8 +262,8 @@ button {
 .endorsement svg,
 .endorsement img {
   display: block;
-  width: calc(32px * 495.69876 / 229.82318);
-  height: 32px;
+  width: calc(44px * 495.69876 / 229.82318);
+  height: 44px;
   max-width: 180px;
 }
 
@@ -335,7 +335,8 @@ button {
   }
 
   .logo-row--station img {
-    max-height: 40px;
+    max-height: calc(28px * 5 / 6);
+    max-width: calc(120px * 5 / 6);
   }
 }
 

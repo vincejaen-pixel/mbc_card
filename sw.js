@@ -1,5 +1,5 @@
 /* Offline shell plus the scanner engine, cached when this worker installs. */
-const CACHE = "mbc-card-v2";
+const CACHE = "mbc-card-v3";
 
 const ASSETS = [
   "./",
