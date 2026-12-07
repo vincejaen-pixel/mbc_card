@@ -1,0 +1,80 @@
+{
+  "rule": "The top of the card is a single left-aligned 72px mark (MMG for the MBC brand, the station mark for everyone else) with a 44px gap to the name. Station cards add a small, quiet MMG endorsement centered below the QR — no divider and no top pairing. The MBC Media Group card has no bottom mark.",
+  "mmg": {
+    "svg": "mbc-logo-white.svg",
+    "png": "logo-mbc-white.png",
+    "alt": "MBC Media Group"
+  },
+  "layout": {
+    "identityGapPx": 44,
+    "topLogoHeightPx": 72,
+    "topLogoAlign": "left",
+    "endorsementHeightPx": 24,
+    "endorsementOpacity": 0.55,
+    "endorsementAlign": "center",
+    "endorsementGapAbovePx": 24,
+    "endorsementOnMbc": false
+  },
+  "brands": [
+    {
+      "id": "mbc",
+      "name": "MBC Media Group",
+      "cobrand": false,
+      "style": "solo",
+      "src": "mbc-logo-white.svg"
+    },
+    {
+      "id": "dzrh",
+      "name": "DZRH",
+      "cobrand": true,
+      "style": "station",
+      "src": "logo-dzrh-white.png"
+    },
+    {
+      "id": "dzrhtv",
+      "name": "DZRH TV",
+      "cobrand": true,
+      "style": "station",
+      "src": "logo-dzrhtv-circle.png",
+      "note": "Uses the circular color mark. The long white wordmark is too wide for a 72px-tall top lockup."
+    },
+    {
+      "id": "love",
+      "name": "Love Radio 90.7",
+      "cobrand": true,
+      "style": "station",
+      "src": "logo-loveradio-cut.png",
+      "note": "Cut clean on blue. Artwork still shows 95.3, not the Manila 90.7 frequency."
+    },
+    {
+      "id": "yes",
+      "name": "YES FM 101.1",
+      "cobrand": true,
+      "style": "station",
+      "src": "logo-yes-101-cut.png"
+    },
+    {
+      "id": "easy",
+      "name": "Easy Rock 96.3",
+      "cobrand": true,
+      "style": "station",
+      "src": "logo-easyrock-cut.png",
+      "note": "Black outline letters were recast in white so they read on navy; the red O is unchanged."
+    },
+    {
+      "id": "rn",
+      "name": "Radyo Natin",
+      "cobrand": true,
+      "style": "station",
+      "src": "logo-radyonatin-cut.png",
+      "note": "A thin white keyline was added around the dark blue shape so it does not disappear into #0A2A66. Yellow arcs are unchanged."
+    },
+    {
+      "id": "ar",
+      "name": "Aksyon Radyo",
+      "cobrand": true,
+      "style": "station",
+      "src": "logo-aksyon-cut.png"
+    }
+  ]
+}
